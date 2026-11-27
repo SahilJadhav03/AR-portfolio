@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruchika Jadhav — Architect</title>
+  <meta name="description" content="Ar. Ruchika Jadhav — architect working at the intersection of culture, craft and construction logic. Selected works 2019–2025.">
+  <meta name="theme-color" content="#f3ece3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8261c'/%3E%3Cpath d='M20 48V16c14-3 20 4 16 12-3 5-9 6-15 5M30 33l12 15' fill='none' stroke='%23f3ece3' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- paper grain -->
+  <svg class="defs" aria-hidden="true" width="0" height="0">
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="mono">RJ / Selected works</span>
+      <svg class="loader__line" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M2 12 C 60 4, 120 18, 180 9 S 260 6, 298 11" pathLength="1"/></svg>
+      <span class="mono loader__pct">000</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="nav__mark" href="#top" aria-label="Back to top">
+      <img src="assets/img/logo-hor.png" width="1843" height="713" alt="">
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#thesis">Thesis</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Introduction">
+      <p class="hero__kicker mono" data-reveal>Architecture</p>
+
+      <div class="hero__stage">
+        <div class="collage" aria-hidden="true">
+          <img class="ink" data-depth="0.6" style="--x:14%;--y:10%;--w:12%" src="assets/img/ink-deiso-crown.webp" alt="">
+          <img class="ink" data-depth="1.0" style="--x:24%;--y:2%;--w:13%" src="assets/img/ink-rasta-render.webp" alt="">
+          <img class="ink" data-depth="0.4" style="--x:18%;--y:40%;--w:12%" src="assets/img/ink-solar-elev.webp" alt="">
+          <img class="ink" data-depth="1.3" style="--x:9%;--y:64%;--w:15%" src="assets/img/ink-audi-section.webp" alt="">
+          <img class="ink" data-depth="0.8" style="--x:29%;--y:55%;--w:8%" src="assets/img/ink-misc-sketch-temple.webp" alt="">
+          <img class="ink" data-depth="0.7" style="--x:31%;--y:24%;--w:10%" src="assets/img/ink-rasta-model.webp" alt="">
+          <img class="ink" data-depth="1.2" style="--x:38%;--y:5%;--w:11%" src="assets/img/ink-pidilite-hall.webp" alt="">
+          <img class="ink" data-depth="0.5" style="--x:52%;--y:3%;--w:14%" src="assets/img/ink-nashik-axo.webp" alt="">
+          <img class="ink" data-depth="0.9" style="--x:66%;--y:0%;--w:12%" src="assets/img/ink-airport-1.webp" alt="">
+          <img class="ink" data-depth="1.1" style="--x:59%;--y:19%;--w:9%" src="assets/img/ink-deiso-tower.webp" alt="">
+          <img class="ink" data-depth="0.9" style="--x:71%;--y:30%;--w:9%" src="assets/img/ink-param-tower.webp" alt="">
+          <img class="ink" data-depth="1.4" style="--x:50%;--y:55%;--w:20%" src="assets/img/ink-dream-sunset.webp" alt="">
+          <img class="ink" data-depth="0.3" style="--x:71%;--y:62%;--w:13%" src="assets/img/ink-misc-sketch-hagia.webp" alt="">
+          <img class="ink" data-depth="0.6" style="--x:80%;--y:16%;--w:9%" src="assets/img/ink-misc-photo.webp" alt="">
+        </div>
+
+        <svg class="scribbles" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M60 120 C 140 260, 120 420, 210 520 S 420 640, 520 470 S 620 230, 760 300 S 980 520, 1100 380"/>
+          <path d="M1540 160 C 1380 120, 1280 260, 1180 230 S 980 120, 900 210 S 820 420, 700 430 S 480 300, 380 360 S 200 560, 90 520"/>
+          <path d="M320 820 C 420 700, 560 760, 640 700 S 760 560, 880 620 S 1060 780, 1200 690 S 1400 560, 1520 640"/>
+          <path d="M980 60 C 1000 160, 1060 200, 1040 300 S 940 420, 990 520 S 1120 640, 1080 760"/>
+          <path d="M220 300 C 260 280, 300 330, 270 360 S 200 340, 230 300 M 1260 520 c 30 -40, 80 -20, 70 20 s -60 40, -80 10"/>
+        </svg>
+
+        <h1 class="scrawl" aria-label="Portfolio">
+          <svg viewBox="0 0 960 300" aria-hidden="true">
+            <g class="scrawl__ink" filter="url(#rough)">
+              <!-- P -->
+              <path d="M70 262 C 73 200, 66 130, 74 58"/>
+              <path d="M76 62 C 136 36, 176 82, 152 122 C 136 150, 104 156, 80 150"/>
+              <!-- O -->
+              <path d="M206 112 C 162 110, 150 176, 166 220 C 182 262, 244 262, 254 206 C 264 150, 244 108, 200 114"/>
+              <!-- R -->
+              <path d="M292 250 C 294 190, 290 130, 294 74"/>
+              <path d="M294 78 C 344 56, 376 98, 348 132 C 332 150, 312 152, 298 148"/>
+              <path d="M312 150 C 332 186, 346 216, 366 252"/>
+              <!-- T -->
+              <path d="M352 70 C 396 64, 434 66, 470 72"/>
+              <path d="M410 72 C 408 140, 413 200, 410 262"/>
+              <!-- F -->
+              <path d="M494 266 C 497 196, 492 132, 496 64"/>
+              <path d="M496 68 C 530 64, 556 64, 582 70"/>
+              <path d="M498 160 C 520 157, 542 157, 560 161"/>
+              <!-- O -->
+              <path d="M630 108 C 582 106, 568 176, 582 222 C 596 266, 660 266, 672 210 C 684 154, 670 104, 626 110"/>
+              <!-- L -->
+              <path d="M716 64 C 719 136, 713 200, 718 258 C 742 256, 762 255, 784 259"/>
+              <!-- i -->
+              <path d="M818 170 C 819 200, 816 230, 819 258"/>
+              <path class="dot" d="M819 118 L 820 120"/>
+              <!-- O -->
+              <path d="M896 104 C 850 102, 836 172, 850 218 C 864 262, 926 262, 938 206 C 950 150, 936 100, 892 106"/>
+            </g>
+          </svg>
+        </h1>
+      </div>
+
+      <div class="hero__name">
+        <p class="hero__who" data-reveal>Ruchika Jadhav</p>
+        <p class="hero__sub mono" data-reveal>Selected Works</p>
+      </div>
+      <p class="hero__year hero__year--l mono" data-reveal>2019</p>
+      <p class="hero__year hero__year--r mono" data-reveal>2025</p>
+      <dl class="titleblock mono" data-reveal aria-hidden="true">
+        <div><dt>Sheet</dt><dd>00 / Cover</dd></div>
+        <div><dt>Drawn</dt><dd>R. Jadhav</dd></div>
+        <div><dt>Loc</dt><dd>Pune · Nashik</dd></div>
+      </dl>
+      <a class="scroll-cue mono" href="#about-intro">Scroll <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro" id="about-intro">
+      <div class="intro__grid">
+        <p class="label mono"><span class="num">01</span> Practice</p>
+        <h2 class="intro__lede split">I design with intention and question with&nbsp;precision.</h2>
+        <div class="intro__body">
+          <p>My work operates at the intersection of <em>culture, craft, and construction logic</em> — creating spaces that are emotionally intelligent, contextually rooted, and technically rigorous. I approach architecture as both an analytical discipline and a cultural responsibility, where design must hold meaning, clarity, and purpose.</p>
+          <p>Research remains central to my process. Exploring heritage, filmic spaces and urban dynamics has strengthened my ability to think critically and to propose solutions rooted in evidence rather than assumption.</p>
+        </div>
+        <ul class="facts mono">
+          <li><span>Now</span>BIM Architect, Neilsoft Pvt. Ltd., Pune</li>
+          <li><span>Study</span>B.Arch, Dr. Bhanuben Nanavati College of Architecture — First Class with Distinction</li>
+          <li><span>Tools</span>Revit · Rhino 3D · AutoCAD · Photoshop · EDGE</li>
+        </ul>
+      </div>
+      <img class="intro__skyline" src="assets/img/nashik-skyline-illustration.png" width="1584" height="396" alt="Illustrated cross-section of the Nashik heritage precinct">
+    </section>
+
+    <!-- ============ THESIS: 3D SCROLL STORY ============ -->
+    <section class="thesis" id="thesis" aria-label="Thesis: Virasat, Nashik heritage precinct">
+      <div class="thesis__sticky">
+        <canvas class="thesis__canvas" aria-hidden="true"></canvas>
+        <div class="thesis__labels" aria-hidden="true"></div>
+
+        <div class="hud mono" aria-hidden="true">
+          <div class="hud__north"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 6 L26 26 L20 22 L14 26 Z"/></svg><span>N</span></div>
+          <div class="hud__coords">PANCHAVATI, NASHIK<br>20.00° N · 73.79° E</div>
+          <div class="hud__scale"><i></i><i></i><i></i><i></i><span>0</span><span>50</span><span>100 m</span></div>
+          <ol class="hud__rail"></ol>
+        </div>
+
+        <div class="legend mono" aria-hidden="true">
+          <span style="--c:var(--maroon)">Heritage structures</span>
+          <span style="--c:var(--trail)">Heritage trail</span>
+          <span style="--c:var(--terracotta)">Ghats &amp; public realm</span>
+          <span style="--c:var(--ochre)">Trail-front fabric</span>
+          <span style="--c:#fbf7f1;--b:#cfc4b6">Existing fabric</span>
+          <span style="--c:var(--river)">Godavari</span>
+        </div>
+
+        <div class="chapters">
+          <article class="chapter chapter--title" data-ch="0">
+            <p class="mono eyebrow"><span class="num">02</span> B.Arch Thesis · Architecture Design Project</p>
+            <h2 class="thesis__title"><span class="deva">विरासत</span><span class="thesis__title-en">Cultural revitalization of the heritage precinct of Nashik city core</span></h2>
+            <p class="mono meta">Client — Nashik Municipal Corporation</p>
+            <p class="chapter__hint mono">Scroll to walk the precinct <span aria-hidden="true">↓</span></p>
+          </article>
+
+          <article class="chapter" data-ch="1">
+            <p class="mono eyebrow">01 — Sacred geography</p>
+            <h3>A city shaped by its river</h3>
+            <p>Nashik is renowned for its sacred geography — temples, ghats and vibrant intangible traditions gathered along the Godavari. The thesis envisions a cultural heritage trail that weaves architectural landmarks, riverfront edges and community spaces into one experiential journey.</p>
+          </article>
+
+          <article class="chapter" data-ch="2">
+            <p class="mono eyebrow">02 — Layered fabric</p>
+            <h3>From temples to a cultural landscape</h3>
+            <p>The intervention shifts the focus from individual temples to a holistic view of the precinct — a dense fabric built up over centuries.</p>
+            <ol class="timeline mono">
+              <li><b>2nd c.</b>Satavahana</li>
+              <li><b>1490–17th c.</b>Kazipur era</li>
+              <li><b>1750–1818</b>Navapura</li>
+              <li><b>1818–1947</b>British civil lines</li>
+              <li><b>Today</b>Post-independence</li>
+            </ol>
+          </article>
+
+          <article class="chapter" data-ch="3">
+            <p class="mono eyebrow">03 — Outside → inside</p>
+            <h3>Start of the heritage trail</h3>
+            <p>Following an “outside-to-inside” strategy, interventions unfold in four phases:</p>
+            <ol class="phases">
+              <li>Heritage Centre &amp; Handicraft Market</li>
+              <li>Godavari Ghat &amp; Ramkund redevelopment</li>
+              <li>Cultural Heritage Trail</li>
+              <li>Micro-interventions</li>
+            </ol>
+          </article>
+
+          <article class="chapter chapter--stop" data-ch="4" data-stop="sita">
+            <img class="stop__img" src="assets/img/landmark-sita-gumpha.webp" alt="Photograph of sculptures at Sita Gumpha" loading="lazy">
+            <p class="mono eyebrow">Stop 01</p>
+            <h3>Sita Gumpha</h3>
+            <p>According to legend, the spot in Panchavati where Goddess Sita lived with Lord Rama during exile — and from where she was later abducted by Ravana.</p>
+          </article>
+
+          <article class="chapter chapter--stop" data-ch="5" data-stop="colonial">
+            <img class="stop__img" src="assets/img/landmark-colonial.webp" alt="Sketch of an old colonial house in Panchavati" loading="lazy">
+            <p class="mono eyebrow">Stop 02</p>
+            <h3>Old colonial houses</h3>
+            <p>A fusion of European and Indian styles — British-influenced symmetry, pitched roofs and verandas, with occasional Portuguese azulejos and arched doorways.</p>
+          </article>
+
+          <article class="chapter chapter--stop" data-ch="6" data-stop="kalaram">
+            <img class="stop__img" src="assets/img/landmark-kalaram.webp" alt="Photograph of the Kalaram Temple entrance" loading="lazy">
+            <p class="mono eyebrow">Stop 03</p>
+            <h3>Kalaram Temple</h3>
+            <p>Built in the 18th century by Sardar Rangarao Odhekar during the Peshwa rule and dedicated to Lord Rama. It stands as a symbol of social equality, built to welcome devotees from all castes and backgrounds.</p>
+          </article>
+
+          <article class="chapter chapter--stop" data-ch="7" data-stop="goreram">
+            <img class="stop__img" src="assets/img/landmark-gore-ram.webp" alt="Sketch of the sanctum of Gore Ram Mandir" loading="lazy">
+            <p class="mono eyebrow">Stop 04</p>
+            <h3>Gore Ram Mandir</h3>
+            <p>Traditional Maharashtrian Hindu temple architecture — a sanctum housing Lord Rama, complemented by intricate carvings, sculptures and shrines to other deities.</p>
+          </article>
+
+          <article class="chapter chapter--stop" data-ch="8" data-stop="ramkund">
+            <img class="stop__img" src="assets/img/landmark-ramkund.webp" alt="Sketch of Ramkund with its lamp tower and domed pavilion" loading="lazy">
+            <p class="mono eyebrow">Stop 05</p>
+            <h3>Ramkund</h3>
+            <p>A sacred ghat on the Godavari, believed to be the bathing site of Lord Rama during exile and revered as a holy spot for spiritual purification.</p>
+          </article>
+
+          <article class="chapter chapter--stop" data-ch="9" data-stop="naroshankar">
+            <img class="stop__img" src="assets/img/landmark-naroshankar.webp" alt="Sketch of the Naroshankar Temple" loading="lazy">
+            <p class="mono eyebrow">Stop 06</p>
+            <h3>Naroshankar Temple</h3>
+            <p>Built during the Maratha era by Naroshankar Rajebahaddur — a historic riverside landmark dedicated to Lord Shiva.</p>
+          </article>
+
+          <article class="chapter chapter--stop" data-ch="10" data-stop="sarkarwada">
+            <img class="stop__img" src="assets/img/landmark-sarkar-wada.webp" alt="Sketch of the Sarkar Wada facade" loading="lazy">
+            <p class="mono eyebrow">Stop 07</p>
+            <h3>Sarkar Wada</h3>
+            <p>Built during the Peshwa rule as the residence of the Sarkar family, key officials of the Maratha administration. Maratha, Mughal and Rajput styles meet in the opulence of its craftsmanship.</p>
+          </article>
+
+          <article class="chapter chapter--wide" data-ch="11">
+            <p class="mono eyebrow">04 — Design strategies</p>
+            <h3>Small moves, a continuous experience</h3>
+            <p>Interpretive signage, shaded walkways and rest points; seating, street lighting, dustbins and water points — with adaptive reuse turning existing structures into souvenir shops, cafés and interpretation centres.</p>
+            <ul class="strategies">
+              <li><img src="assets/img/strategy-curved-edges.webp" alt="" loading="lazy"><span>Curved edges</span></li>
+              <li><img src="assets/img/strategy-bike-track.webp" alt="" loading="lazy"><span>Bike track</span></li>
+              <li><img src="assets/img/strategy-accessible.webp" alt="" loading="lazy"><span>Spaces for all</span></li>
+              <li><img src="assets/img/strategy-in-between.webp" alt="" loading="lazy"><span>In-between spaces</span></li>
+              <li><img src="assets/img/strategy-pedestrian.webp" alt="" loading="lazy"><span>Pedestrianisation</span></li>
+              <li><img src="assets/img/strategy-public-spaces.webp" alt="" loading="lazy"><span>Public spaces</span></li>
+              <li><img src="assets/img/strategy-unconventional.webp" alt="" loading="lazy"><span>Unconventional</span></li>
+              <li><img src="assets/img/strategy-bridges.webp" alt="" loading="lazy"><span>Connecting bridges</span></li>
+            </ul>
+          </article>
+
+          <article class="chapter chapter--dusk" data-ch="12">
+            <p class="mono eyebrow">05 — Evening aarti</p>
+            <h3>A living heritage, after dark</h3>
+            <p>Together, the phases create a cohesive, culturally sensitive and sustainable heritage experience — harmonising Nashik’s legacy with contemporary needs, and setting a model for future cultural preservation.</p>
+            <ul class="chips mono">
+              <li>Students &amp; scholars</li><li>Tourists</li><li>Pilgrims</li><li>Health enthusiasts</li><li>Local vendors</li><li>Community</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="thesis__progress" aria-hidden="true"><i></i></div>
+        <img class="thesis__fallback" src="assets/img/nashik-axo.webp" alt="Axonometric of the Nashik heritage precinct with the trail in red">
+      </div>
+    </section>
+
+    <!-- ============ WORK INDEX ============ -->
+    <section class="work" id="work">
+      <header class="section-head">
+        <p class="label mono"><span class="num">03</span> Index of work</p>
+        <h2 class="section-title split">Selected works, <span class="hand">2019 — 2025</span></h2>
+        <div class="filters mono" role="group" aria-label="Filter projects">
+          <button class="is-on" data-filter="all">All</button>
+          <button data-filter="architecture">Architecture</button>
+          <button data-filter="interior">Interior</button>
+          <button data-filter="urban">Landscape &amp; Urban</button>
+          <button data-filter="bim">BIM &amp; Technology</button>
+          <button data-filter="misc">Miscellaneous</button>
+        </div>
+      </header>
+      <ol class="index" aria-label="Projects"></ol>
+      <div class="peek" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <!-- ============ ABOUT / CV ============ -->
+    <section class="about" id="about">
+      <header class="section-head">
+        <p class="label mono"><span class="num">04</span> About</p>
+        <h2 class="section-title split">Research, rigour <span class="hand">&amp; a little graffiti</span></h2>
+      </header>
+
+      <div class="about__grid">
+        <figure class="portrait">
+          <img src="assets/img/portrait.webp" alt="Portrait of Ruchika Jadhav" loading="lazy">
+          <figcaption class="mono">Ar. Ruchika Jadhav<br>Architect · Pune</figcaption>
+        </figure>
+
+        <div class="cv">
+          <h3 class="cv__h mono">Experience</h3>
+          <ol class="cv__list">
+            <li><time class="mono">Jul 2024 — Now</time><div><b>BIM Architect</b><span>Neilsoft Pvt. Ltd., Pune</span><p>Coordinated Revit models at LOD 300–400 for international firms including NBBJ, Moody Nolan, Ziegler Cooper, Steve Rigor and Stack Modular. Revit families, BIM standards, clash resolution and drawing sets.</p></div></li>
+            <li><time class="mono">Dec 2023 — Jun 2024</time><div><b>Junior Interior Designer</b><span>Architect Rushikesh H., Pune</span><p>Led concept development, mood boards and styling for residential and commercial interiors — including Pidilite and Azorte — with shop drawings, joinery details and Rhino visualisations.</p></div></li>
+            <li><time class="mono">Jun 2023 — Nov 2024</time><div><b>Architecture Intern</b><span>Architect Rushikesh H., Mumbai</span><p>Commercial, residential, urban and interior projects: concept, 3D modelling, site surveys, vendor coordination and documentation.</p></div></li>
+            <li><time class="mono">2021 — 2022</time><div><b>Team Lead</b><span>Solar Decathlon India, Pune</span><p>Led team Navritih on a net-zero live project with BORI, Pune — national finalist.</p></div></li>
+            <li><time class="mono">2021</time><div><b>Creative Designer</b><span>Art installation, Pune Airport</span><p>Led a 20-member student team for “Azadi ka Amrit Mahotsav”, from concept to execution.</p></div></li>
+            <li><time class="mono">2021 — 2023</time><div><b>Assistant Editor</b><span>BNCA Buildtext, Pune</span><p>Writing and editing for BNCA’s periodical on technology bridging academia and practice.</p></div></li>
+          </ol>
+
+          <h3 class="cv__h mono">Education</h3>
+          <ol class="cv__list cv__list--tight">
+            <li><time class="mono">B.Arch</time><div><b>MKSSS Dr. Bhanuben Nanavati College of Architecture, Pune</b><span>First Class with Distinction</span></div></li>
+            <li><time class="mono">12th</time><div><b>Army Public School, Devlali, Nashik</b><span>90.4%</span></div></li>
+            <li><time class="mono">10th</time><div><b>Army Public School, Devlali, Nashik</b><span>CGPA 9.6</span></div></li>
+          </ol>
+        </div>
+
+        <div class="cv cv--side">
+          <h3 class="cv__h mono">Recognition</h3>
+          <ul class="awards">
+            <li><time class="mono">2025</time>Best Research Paper Award — National Research Conference on Built and Beyond 3.0, Pune</li>
+            <li><time class="mono">2023</time>Woman of Substance Award, BNCA</li>
+            <li><time class="mono">2023</time>UN Millennium Fellow, United Nations Academic Impact</li>
+            <li><time class="mono">2023</time>Winner, Nexus’23 — BNCA annual cultural fest</li>
+            <li><time class="mono">2022</time>Pillar of BNCA Award</li>
+            <li><time class="mono">2021–22</time>Finalist, Solar Decathlon India</li>
+            <li><time class="mono">2021</time>Winner, “Darpan Kaladalan” architectural design exhibition</li>
+            <li><time class="mono">2021</time>Winner, “Aghaas-e-ehsaas” photography competition, Sophia College</li>
+            <li><time class="mono">2020</time>ANDC Trophy — NASA India Top 20</li>
+          </ul>
+
+          <h3 class="cv__h mono">Positions</h3>
+          <ul class="awards awards--plain">
+            <li><time class="mono">2022–23</time>General Secretary, BNCA Student Council</li>
+            <li><time class="mono">2022–23</time>UN SDG Hub Head, SDSN Youth</li>
+            <li><time class="mono">2022–23</time>Internship Coordinator, BNCA Innovation Cell</li>
+            <li><time class="mono">2020–23</time>Founding President, Kaladhaar — BNCA Art Club</li>
+            <li><time class="mono">2019–20</time>International Service Director, BNCA Rotract Club</li>
+          </ul>
+
+          <h3 class="cv__h mono">Workshops</h3>
+          <ul class="tags mono">
+            <li>Housing densities &amp; urban forms — CoA USRP</li>
+            <li>Cluster redevelopment of historic cores, Pune (VR)</li>
+            <li>IPR in architecture — SPPU</li>
+            <li>Net Zero Energy Building — Solar Decathlon India</li>
+            <li>Brick &amp; mud construction — NASA India</li>
+            <li>IFC EDGE tool</li>
+            <li>Solar energy literacy — Energy Swaraj</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <p class="label mono"><span class="num">05</span> Contact</p>
+      <h2 class="contact__big"><span class="split">Let’s build something</span> <span class="hand hand--big">thoughtful.</span></h2>
+      <a class="contact__mail" href="mailto:ar.ruchikajadhav@outlook.com">ar.ruchikajadhav@outlook.com<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 80 4, 160 22, 240 10 S 360 8, 398 14" pathLength="1"/></svg></a>
+      <ul class="contact__links mono">
+        <li><a href="https://www.linkedin.com/in/ruchikajadhav" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.instagram.com/ar.ruchikajadhav" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="assets/Ruchika-Jadhav-Portfolio.pdf" target="_blank" rel="noopener">Full portfolio (PDF) ↗</a></li>
+      </ul>
+      <footer class="foot mono">
+        <span>© 2025 Ruchika Jadhav</span>
+        <span>Pune, India</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- project detail sheet -->
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <article class="sheet__panel">
+      <button class="sheet__close mono" data-close aria-label="Close project">Close ✕</button>
+      <header class="sheet__head">
+        <p class="mono sheet__meta"></p>
+        <h2 id="sheet-title" class="sheet__title"></h2>
+        <p class="mono sheet__place"></p>
+      </header>
+      <div class="sheet__body"></div>
+      <div class="sheet__gallery"></div>
+      <nav class="sheet__nav mono"><button data-step="-1">← Previous</button><button data-step="1">Next →</button></nav>
+    </article>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

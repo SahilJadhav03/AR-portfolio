@@ -39,6 +39,7 @@
   <header class="nav">
     <a class="nav__mark" href="#top" aria-label="Back to top">
       <img src="assets/img/logo-hor.png" width="1843" height="713" alt="">
+      <img class="nav__mark-dark" src="assets/img/logo-dark.png" width="448" height="173" alt="">
     </a>
     <nav class="nav__links" aria-label="Sections">
       <a href="#thesis">Thesis</a>
@@ -141,7 +142,17 @@
           <li><span>Tools</span>Revit · Rhino 3D · AutoCAD · Photoshop · EDGE</li>
         </ul>
       </div>
-      <img class="intro__skyline" src="assets/img/nashik-skyline-illustration.png" width="1584" height="396" alt="Illustrated cross-section of the Nashik heritage precinct">
+      <div class="intro__skyline">
+        <div class="skyline__scene">
+          <img src="assets/img/nashik-skyline-illustration.png" width="2376" height="594" alt="Illustrated cross-section of the Nashik heritage precinct">
+          <canvas aria-hidden="true" hidden></canvas>
+          <button class="skyline__surface" type="button" aria-label="Make the skyline traveler jump" hidden></button>
+        </div>
+        <div class="skyline__controls mono" hidden>
+          <span>Click or tap to jump.</span>
+          <button type="button">Pause</button>
+        </div>
+      </div>
     </section>
 
     <!-- ============ THESIS: 3D SCROLL STORY ============ -->
@@ -158,12 +169,12 @@
         </div>
 
         <div class="legend mono" aria-hidden="true">
-          <span style="--c:var(--maroon)">Heritage structures</span>
+          <span style="--c:#99523d">Heritage structures</span>
           <span style="--c:var(--trail)">Heritage trail</span>
-          <span style="--c:var(--terracotta)">Ghats &amp; public realm</span>
-          <span style="--c:var(--ochre)">Trail-front fabric</span>
+          <span style="--c:#b4a08e">Ghats &amp; public realm</span>
+          <span style="--c:#d6a34e">Trail-front fabric</span>
           <span style="--c:#fbf7f1;--b:#cfc4b6">Existing fabric</span>
-          <span style="--c:var(--river)">Godavari</span>
+          <span style="--c:#619bb4">Godavari</span>
         </div>
 
         <div class="chapters">
@@ -281,7 +292,7 @@
         </div>
 
         <div class="thesis__progress" aria-hidden="true"><i></i></div>
-        <img class="thesis__fallback" src="assets/img/nashik-axo.webp" alt="Axonometric of the Nashik heritage precinct with the trail in red">
+        <img class="thesis__fallback" src="assets/img/nashik-render-reference.webp" alt="Overhead view of the Nashik heritage precinct with the trail in red">
       </div>
     </section>
 
@@ -379,7 +390,7 @@
       <a class="contact__mail" href="mailto:ar.ruchikajadhav@outlook.com">ar.ruchikajadhav@outlook.com<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 80 4, 160 22, 240 10 S 360 8, 398 14" pathLength="1"/></svg></a>
       <ul class="contact__links mono">
         <li><a href="https://www.linkedin.com/in/ruchikajadhav" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a href="https://www.instagram.com/ar.ruchikajadhav" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="https://www.instagram.com/houseofruchika/" target="_blank" rel="noopener">Instagram ↗</a></li>
         <li><a href="assets/Ruchika-Jadhav-Portfolio.pdf" target="_blank" rel="noopener">Full portfolio (PDF) ↗</a></li>
       </ul>
       <footer class="foot mono">
@@ -410,5 +421,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/skyline.js"></script>
 </body>
 </html>

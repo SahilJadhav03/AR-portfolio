@@ -151,6 +151,8 @@ Promise.race([Promise.all(tasks), new Promise((r) => setTimeout(r, 4500))]).then
 /* ---------------- thesis: 3D scroll story ---------------- */
 const thesis = $('#thesis');
 const sticky = $('.thesis__sticky', thesis);
+const navMark = $('.nav__mark');
+const contact = $('#contact');
 const chapters = $$('.chapter', thesis);
 const rail = $('.hud__rail', thesis);
 const legend = $('.legend', thesis);
@@ -163,9 +165,28 @@ const ticks = [...rail.children];
 let nashik = null;
 let thesisP = 0;
 let lastActive = -2;
+let mapFeather = null;
+
+function updateNavMark() {
+  const logo = navMark.getBoundingClientRect();
+  const y = (logo.top + logo.bottom) / 2;
+  const contactBounds = contact.getBoundingClientRect();
+  const dusk = sticky.classList.contains('is-dusk') && !thesis.classList.contains('no-webgl');
+  const darkBounds = dusk ? sticky.getBoundingClientRect() : null;
+  navMark.classList.toggle('is-dark', (contactBounds.top <= y && y < contactBounds.bottom) ||
+    (darkBounds !== null && darkBounds.top <= y && y < darkBounds.bottom));
+}
+
+addEventListener('scroll', updateNavMark, { passive: true });
+addEventListener('resize', updateNavMark);
 
 function setChapterUI(p) {
   const c = p * N;
+  const feather = Math.max(0, 1 - c / 0.9) * 26;
+  if (mapFeather !== feather) {
+    sticky.style.setProperty('--map-feather', `${feather}%`);
+    mapFeather = feather;
+  }
   const i = Math.min(N - 1, Math.floor(c));
   const f = c - i;
   const active = i === 0 ? (c < 0.86 ? 0 : -1) : f > 0.16 ? i : -1;
@@ -176,6 +197,7 @@ function setChapterUI(p) {
   ticks.forEach((t, k) => { t.classList.toggle('is-past', k < i); t.classList.toggle('is-active', k === i); });
   legend.classList.toggle('is-on', c > 2.25 && c < 11.2);
   sticky.classList.toggle('is-dusk', c > 11.55);
+  updateNavMark();
   progressBar.style.setProperty('--p', p.toFixed(4));
 }
 
@@ -216,6 +238,7 @@ ticks.forEach((t, k) => {
   } catch (err) {
     console.warn('3D scene unavailable:', err);
     thesis.classList.add('no-webgl');
+    updateNavMark();
   }
 })();
 
@@ -269,8 +292,15 @@ $$('.filters button').forEach((b) => b.addEventListener('click', () => {
 const sheet = $('.sheet');
 const panel = $('.sheet__panel', sheet);
 let current = -1, opener = null;
+let disposeTower = null;
+
+function clearTower() {
+  disposeTower?.();
+  disposeTower = null;
+}
 
 function fillSheet(idx) {
+  clearTower();
   const p = PROJECTS[idx];
   current = idx;
   $('.sheet__meta', sheet).textContent = `${String(idx + 1).padStart(2, '0')} / ${p.catLabel}`;
@@ -278,9 +308,36 @@ function fillSheet(idx) {
   $('.sheet__place', sheet).textContent = [p.sub, p.loc].filter(Boolean).join(' — ');
   const meta = Object.entries(p.meta || {});
   $('.sheet__body', sheet).innerHTML = `<p>${p.lead}</p>${p.body.map((t) => `<p>${t}</p>`).join('')}${meta.length ? `<dl>${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}`;
-  $('.sheet__gallery', sheet).innerHTML = p.images.map(([src, kind]) =>
+  const gallery = $('.sheet__gallery', sheet);
+  gallery.innerHTML = p.images.map(([src, kind]) =>
     `<figure class="${kind === 'wide' ? 'is-wide' : kind === 'third' ? 'is-third' : ''}"><img src="assets/img/${src}.webp" alt="${p.title} — ${src.replace(/-/g, ' ')}" loading="lazy"></figure>`).join('')
     + (p.cta ? `<a class="cta" href="${p.cta.href}" data-close>${p.cta.label} <span>→</span></a>` : '');
+  if (p.id === 'deiso') {
+    gallery.insertAdjacentHTML('afterbegin', `
+      <section class="tower-viewer" aria-labelledby="tower-title">
+        <div class="tower-viewer__header">
+          <h3 id="tower-title">Explore the tower in 3D</h3>
+          <div class="tower-viewer__controls mono" aria-label="Model views">
+            <button type="button" data-view="tower" aria-pressed="true" disabled>Full tower</button>
+            <button type="button" data-view="crown" aria-pressed="false" disabled>Crown detail</button>
+            <button type="button" data-view="reset" disabled>Reset view</button>
+          </div>
+        </div>
+        <div class="tower-viewer__stage">
+          <p class="tower-viewer__status mono" role="status">Loading 3D model…</p>
+        </div>
+        <p class="tower-viewer__caption">Drag to orbit. Pinch or use + and − to zoom. Use arrow keys when the model is focused. Model interpreted from the portfolio drawings.</p>
+      </section>`);
+    const viewer = $('.tower-viewer', gallery);
+    let cancelled = false;
+    let unmount;
+    disposeTower = () => { cancelled = true; unmount?.(); };
+    import('./deiso.js').then(({ mountTower }) => {
+      if (!cancelled && viewer.isConnected) unmount = mountTower(viewer);
+    }).catch(() => {
+      if (!cancelled) $('.tower-viewer__status', viewer).textContent = '3D is unavailable. The project drawings are below.';
+    });
+  }
   panel.scrollTop = 0;
   if (!reduce) gsap.from($$('.sheet__head > *, .sheet__body > *, .sheet__gallery > *', sheet), { y: 24, opacity: 0, duration: 0.7, stagger: 0.04, ease: 'power3.out', delay: 0.1 });
 }
@@ -295,6 +352,7 @@ function openSheet(id, from) {
 function closeSheet(then) {
   sheet.classList.remove('is-open');
   setTimeout(() => {
+    clearTower();
     sheet.hidden = true;
     document.documentElement.style.overflow = '';
     lenis && lenis.start();
@@ -313,12 +371,12 @@ sheet.addEventListener('click', (e) => {
   if (s) fillSheet((current + Number(s.dataset.step) + PROJECTS.length) % PROJECTS.length);
 });
 addEventListener('keydown', (e) => {
-  if (sheet.hidden) return;
+  if (sheet.hidden || e.defaultPrevented) return;
   if (e.key === 'Escape') closeSheet();
   if (e.key === 'ArrowRight') fillSheet((current + 1) % PROJECTS.length);
   if (e.key === 'ArrowLeft') fillSheet((current - 1 + PROJECTS.length) % PROJECTS.length);
   if (e.key === 'Tab') { // keep focus inside the dialog
-    const f = $$('button, a[href]', panel); const first = f[0], last = f[f.length - 1];
+    const f = $$('button:not(:disabled), a[href], [tabindex="0"]', panel); const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }

@@ -9,15 +9,16 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { buildRiverDetails, pitchedRoof } from './nashik-details.js';
 
 const S = 10;               // plan pixels per world unit (~1 unit = 10 m)
 const FLOOR = 0.34;         // storey height in world units
 export const CHAPTERS = 13;
 
 const COL = {
-  boardTop: '#ede4d7', boardSide: '#d6c8b5', drawing: '#e4d9ca',
-  white: '#fbf7f1', mustard: '#d49b3a', maroon: '#8c1f1d', spire: '#9c2721',
-  plaza: '#c2685d', water: '#6aa8d4', trail: '#ee3a2e', tree: '#7f7543', trunk: '#6b4a32',
+  boardTop: '#f2ebe0', boardSide: '#d6c8b5', drawing: '#e4d9ca',
+  white: '#fbf7f1', mustard: '#d6a34e', maroon: '#99523d', spire: '#9c4c37',
+  plaza: '#b4a08e', water: '#619bb4', trail: '#ee3a2e',
   ink: '#2b211d', paper: '#f6f1ea',
   bgDay: '#efe8de', bgNoon: '#ecdfcf', bgDusk: '#2a1411',
 };
@@ -200,7 +201,8 @@ export async function createNashik({ canvas, labelsEl, isMobile, onReady }) {
     let perim = 0; const o = b.o;
     for (let i = 0; i < o.length; i++) { const p = o[i], q = o[(i + 1) % o.length]; perim += Math.hypot(q[0] - p[0], q[1] - p[1]); }
     const circ = 4 * Math.PI * b.a / (perim * perim);
-    if (b.t === 'h' && circ > 0.87 && b.a < 700 && !b.h.length) {
+    const domed = b.t === 'h' && circ > 0.87 && b.a < 700 && !b.h.length;
+    if (domed) {
       h = 0.45;
       domes.push({ c: b.c, r: Math.sqrt(b.a / Math.PI) / S, base: h });
     }
@@ -217,6 +219,15 @@ export async function createNashik({ canvas, labelsEl, isMobile, onReady }) {
     fillAttr(g, 'aDelay', delay);
     fillAttr(g, 'color', [tmpC.r, tmpC.g, tmpC.b], 3);
     geoms.push(g);
+    if (!sp && !domed) {
+      const roof = pitchedRoof(b, h, W);
+      if (roof) {
+        tmpC.offsetHSL(0, .055, -.045);
+        fillAttr(roof, 'aDelay', delay);
+        fillAttr(roof, 'color', [tmpC.r, tmpC.g, tmpC.b], 3);
+        geoms.push(roof);
+      }
+    }
 
     const e = new THREE.EdgesGeometry(g, 28);
     fillAttr(e, 'aDelay', delay);
@@ -237,11 +248,29 @@ export async function createNashik({ canvas, labelsEl, isMobile, onReady }) {
   /* ---------------- plaza (ghats) ---------------- */
   const plazaGeo = mergeGeometries(plan.plaza.map((p) => extrude(toShape(p.o, p.h), 0.13)));
   const plazaMat = new THREE.MeshStandardMaterial({ color: COL.drawing, roughness: 0.95 });
+  plazaMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uColor = U.uColor;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vPaving;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPaving = position;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vPaving; uniform float uColor;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec2 p = vPaving.xz * vec2(1.8, 2.8);
+        p.x += mod(floor(p.y), 2.0) * 0.5;
+        vec2 tile = fract(p), aa = max(fwidth(p), vec2(0.008));
+        vec2 edge = min(tile, 1.0 - tile);
+        float joints = 1.0 - min(smoothstep(0.0, aa.x * 1.4, edge.x), smoothstep(0.0, aa.y * 1.4, edge.y));
+        float variation = fract(sin(dot(floor(p), vec2(127.1, 311.7))) * 43758.5453) - 0.5;
+        diffuseColor.rgb *= 1.0 + smoothstep(0.0, 0.7, uColor) * (variation * 0.08 - joints * 0.14);`);
+  };
   const plaza = new THREE.Mesh(plazaGeo, plazaMat);
   plaza.receiveShadow = plaza.castShadow = true;
   scene.add(plaza);
   const plazaEdge = new THREE.LineSegments(new THREE.EdgesGeometry(plazaGeo, 30), new THREE.LineBasicMaterial({ color: COL.ink, transparent: true, opacity: 0.5 }));
   scene.add(plazaEdge);
+  const riverDetails = buildRiverDetails(plan, W);
+  scene.add(riverDetails);
 
   /* ---------------- water ---------------- */
   const waterShapes = plan.water.map((p) => toShape(p.o, p.h));
@@ -265,7 +294,14 @@ export async function createNashik({ canvas, labelsEl, isMobile, onReady }) {
         float f = dot(vWPos.xz - uFlowO, uFlowD);
         if (f > uWater) discard;
         float rip = sin(vWPos.x * 0.9 + vWPos.z * 0.7 - uTime * 1.2) * sin(vWPos.z * 1.3 - vWPos.x * 0.4 + uTime * 0.8);
-        diffuseColor.rgb *= 0.94 + 0.06 * rip;
+        vec2 ripple = vWPos.xz * vec2(2.8, 3.9);
+        float wave = sin(ripple.x + sin(ripple.y * 0.7 - uTime) * 1.6 + uTime * 0.9)
+          * sin(ripple.y - ripple.x * 0.32 - uTime * 1.25);
+        wave += 0.4 * sin(ripple.x * 1.87 + ripple.y * 0.53 - uTime * 1.6);
+        float glint = smoothstep(0.29, 1.24, wave);
+        glint *= 1.0 - smoothstep(0.35, 1.45, length(fwidth(ripple)));
+        diffuseColor.rgb *= 0.91 + 0.09 * rip;
+        diffuseColor.rgb += vec3(0.063, 0.112, 0.138) * glint * (1.0 - uDusk * 0.85);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), smoothstep(uWater - 2.5, uWater, f) * 0.85);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.07, 0.09), uDusk * 0.6);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -405,24 +441,8 @@ export async function createNashik({ canvas, labelsEl, isMobile, onReady }) {
     place(pav, [497, 300], 0.13, 0.12);
   }
 
-  /* ---------------- trees ---------------- */
-  const treeGeo = new THREE.IcosahedronGeometry(1, 1);
-  const treeMat = new THREE.MeshStandardMaterial({ color: COL.tree, roughness: 0.9, flatShading: true });
-  const trees = new THREE.InstancedMesh(treeGeo, treeMat, plan.trees.length);
-  trees.castShadow = trees.receiveShadow = true;
-  const treeBase = plan.trees.map(([x, y, r]) => { const [wx, wz] = W(x, y); return { x: wx, z: wz, r: (r / S) * 0.95 }; });
-  scene.add(trees);
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), sc = new THREE.Vector3();
-  const setTrees = (k) => {
-    treeBase.forEach((t, i) => {
-      const s = Math.max(0.001, k) * t.r;
-      m4.compose(v3.set(t.x, 0.13 + s * 0.9, t.z), q, sc.set(s, s * 0.85, s));
-      trees.setMatrixAt(i, m4);
-    });
-    trees.instanceMatrix.needsUpdate = true;
-  };
-
   /* ---------------- dusk: lamps along the trail + diyas on the river ---------------- */
+  const m4 = new THREE.Matrix4();
   const lampPts = [];
   for (const p of paths) {
     for (let d = 20; d < p.len; d += 34) {
@@ -592,7 +612,9 @@ export async function createNashik({ canvas, labelsEl, isMobile, onReady }) {
     eMat.opacity = lerp(0.62, 0.2, smooth(2.2, 3.2, c)) * (1 - dusk * 0.6);
     plazaEdge.material.opacity = lerp(0.5, 0.0, smooth(1.0, 1.8, c));
     roadsMat.opacity = lerp(0.5, 0.3, smooth(1, 3, c)) * (1 - dusk * 0.5);
-    setTrees(smooth(1.8, 2.8, c));
+    const detailRise = smooth(1.45, 2.65, c);
+    riverDetails.visible = detailRise > 0;
+    riverDetails.scale.y = Math.max(.001, detailRise);
     const rise = U.uRise.value;
     specials.children.forEach((o) => {
       const t = clamp01((rise - o.userData.delay) / 0.32);

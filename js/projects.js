@@ -3,14 +3,14 @@
 export const PROJECTS = [
   {
     id: 'virasat', title: 'विरासत — Nashik heritage precinct', sub: 'Cultural revitalization of the heritage precinct of Nashik city core',
-    cat: 'architecture', catLabel: 'Thesis · Urban heritage', loc: 'Nashik', cover: 'nashik-plan', feature: true,
+    cat: 'architecture', catLabel: 'Thesis · Urban heritage', loc: 'Nashik', cover: 'nashik-render-reference', feature: true,
     lead: 'A cultural heritage trail through the historic precincts of Nashik — weaving temples, ghats, riverfront edges and community spaces into one experiential journey.',
     body: [
       'By identifying nodes of cultural significance and linking them through pedestrian-friendly pathways, adaptive reuse and interpretive urban design, the trail enhances accessibility, revives underutilised spaces and fosters cultural tourism.',
       'An “outside-to-inside” strategy structures the work in four phases: Heritage Centre & Handicraft Market; Godavari Ghat & Ramkund redevelopment; the Cultural Heritage Trail; and micro-interventions.',
     ],
     meta: { Client: 'Nashik Municipal Corporation', Type: 'B.Arch thesis', Users: 'Pilgrims · tourists · scholars · vendors · community' },
-    images: [['nashik-plan', 'wide'], ['nashik-mobility', 'wide'], ['nashik-morph', 'wide'], ['nashik-massing', 'wide']],
+    images: [['nashik-render-reference', 'wide'], ['nashik-plan', 'wide'], ['nashik-mobility', 'wide'], ['nashik-morph', 'wide'], ['nashik-massing', 'wide']],
     cta: { href: '#thesis', label: 'Walk the precinct in 3D' },
   },
   {
